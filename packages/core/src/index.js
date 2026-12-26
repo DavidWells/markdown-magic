@@ -75,7 +75,9 @@ const defaultOptions = {
  * @property {string}  [cwd = process.cwd() ] - Current working directory. Default process.cwd()
  * @property {boolean} [outputFlatten] - Flatten files that are output
  * @property {boolean} [useGitGlob] - Use git glob for LARGE file directories
- * @property {boolean} [dry = false] - See planned execution of matched blocks
+ * @property {boolean} [dryRun = false] - Preview changes without writing source or output files
+ * @property {boolean} [dry = false] - Alias for dryRun
+ * @property {boolean} [plan = false] - Alias for dryRun
  * @property {boolean} [debug = false] - See debug details
  * @property {boolean} [silent = false] - Silence all console output
  * @property {boolean} [logRemoteRequests = true] - Log each unique remote HTTP request as it is attempted. Set false to disable.
@@ -162,8 +164,7 @@ async function markdownMagic(globOrOpts = {}, options = {}) {
     silent = false,
   } = opts
   
-  // @ts-ignore
-  let dryRun = opts.dry || opts.dryRun || opts.plan || false
+  const dryRun = opts.dry || opts.dryRun || opts.plan || false
 
   // @ts-ignore 
   const outputDir = output.directory || opts.outputDir
@@ -442,6 +443,7 @@ async function markdownMagic(globOrOpts = {}, options = {}) {
     // logger('newPath', newPath)
     const result = await processFile({
       ...opts,
+      dryRun,
       content: fileContentByPath.get(file),
       parsedBlocks: parsedBlocksByPath.get(file),
       patterns,
