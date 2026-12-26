@@ -294,7 +294,7 @@ Below is the main config for `markdown-magic`
 | `cwd` (optional) | `string` | Current working directory. Default process.cwd(). Default: `process.cwd() ` |
 | `outputFlatten` (optional) | `boolean` | Flatten files that are output. |
 | `useGitGlob` (optional) | `boolean` | Use git glob for LARGE file directories. |
-| `dryRun` (optional) | `boolean` | See planned execution of matched blocks. Default: `false` |
+| `dryRun` (optional) | `boolean` | Preview changes without writing source or output files. Aliases: `dry`, `plan`. Default: `false` |
 | `debug` (optional) | `boolean` | See debug details. Default: `false` |
 | `silent` (optional) | `boolean` | Silence all console output. Default: `false` |
 | `applyTransformsToSource` (optional) | `boolean` | Apply transforms to source file. Default is true. Default: `true` |
